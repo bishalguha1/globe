@@ -1,0 +1,41 @@
+/* বাংলা ১ (U+09E7) অঙ্কটি Noto Sans Bengali থেকে — বাকিটা Hind Siliguri */
+@font-face { font-family: "Bn1"; src: url(../fonts/bn1-400.woff2) format("woff2"); font-weight: 400; unicode-range: U+09E7; font-display: swap; }
+@font-face { font-family: "Bn1"; src: url(../fonts/bn1-500.woff2) format("woff2"); font-weight: 500; unicode-range: U+09E7; font-display: swap; }
+@font-face { font-family: "Bn1"; src: url(../fonts/bn1-600.woff2) format("woff2"); font-weight: 600; unicode-range: U+09E7; font-display: swap; }
+@font-face { font-family: "Bn1"; src: url(../fonts/bn1-700.woff2) format("woff2"); font-weight: 700; unicode-range: U+09E7; font-display: swap; }
+
+:root { --font: "Bn1", "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif; --panel: rgba(12, 22, 38, .78); --line: rgba(255, 255, 255, .14); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #050b16; color: #e8eef7; font-family: var(--font); }
+canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+#stars { background: radial-gradient(ellipse at 50% 45%, #0e2240 0%, #071226 45%, #03070f 100%); }
+#globe { cursor: grab; touch-action: none; }
+#globe.drag { cursor: grabbing; }
+#globe.hover { cursor: pointer; }
+
+.top { position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; pointer-events: none; }
+.brand { pointer-events: auto; font-size: 20px; font-weight: 700; letter-spacing: .3px; display: flex; align-items: center; gap: 9px; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.brand small { font-size: 13px; font-weight: 500; color: #9fb4cf; }
+.brand .dot { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #9fd3ff, #2b78c4 60%, #123a66); box-shadow: 0 0 10px rgba(110,180,255,.8); }
+.search { pointer-events: auto; }
+.search input { width: 280px; max-width: 52vw; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: #fff; font: 500 14px var(--font); outline: none; backdrop-filter: blur(6px); }
+.search input::placeholder { color: #8ea3bf; }
+.search input:focus { border-color: #5aa8ff; }
+
+.ctrls { position: fixed; left: 16px; bottom: 18px; display: flex; flex-wrap: wrap; gap: 7px; max-width: calc(100vw - 32px); }
+.ctrls button { min-width: 38px; height: 38px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: #e8eef7; font: 600 14px var(--font); cursor: pointer; backdrop-filter: blur(6px); transition: background .15s, border-color .15s; }
+.ctrls button:hover { background: rgba(40, 70, 110, .85); }
+.ctrls #zin, .ctrls #zout { font-size: 20px; padding: 0; width: 38px; }
+.ctrls button.on { border-color: #5aa8ff; color: #bfe0ff; }
+
+.hint { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; color: #b9c9de; pointer-events: none; transition: opacity .8s; white-space: nowrap; }
+.hint.gone { opacity: 0; }
+.tip { position: fixed; pointer-events: none; padding: 5px 10px; border-radius: 8px; background: rgba(8, 16, 30, .92); border: 1px solid var(--line); font-size: 14px; font-weight: 600; white-space: nowrap; transform: translate(14px, 14px); display: none; }
+.tip small { font-weight: 400; color: #9fb4cf; margin-left: 6px; }
+.credit { position: fixed; right: 10px; bottom: 6px; font-size: 11px; color: #6f86a3; }
+
+@media (max-width: 700px) {
+  .brand small { display: none; }
+  .hint { bottom: 70px; font-size: 12px; white-space: normal; text-align: center; width: max-content; max-width: 90vw; }
+  .ctrls button { height: 36px; font-size: 13px; padding: 0 10px; }
+}

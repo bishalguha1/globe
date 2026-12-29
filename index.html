@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>ঘূর্ণায়মান গ্লোব — পৃথিবী</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <canvas id="globe" aria-label="ঘোরানো যায় এমন পৃথিবীর গ্লোব"></canvas>
+
+  <header class="top">
+    <div class="brand"><span class="dot"></span>পৃথিবী <small>ঘূর্ণায়মান গ্লোব</small></div>
+    <div class="search">
+      <input id="q" type="search" list="clist" placeholder="দেশ খুঁজুন (বাংলা বা English)" autocomplete="off">
+      <datalist id="clist"></datalist>
+    </div>
+  </header>
+
+  <div class="ctrls">
+    <button id="zin" title="জুম ইন">+</button>
+    <button id="zout" title="জুম আউট">−</button>
+    <button id="home" title="পুরো পৃথিবী দেখুন">পুরো পৃথিবী</button>
+    <button id="bd" title="বাংলাদেশে যান">বাংলাদেশ</button>
+    <button id="spin" class="on" title="আপনা-আপনি ঘোরা চালু/বন্ধ">ঘূর্ণন</button>
+    <button id="lbl" class="on" title="নামফলক দেখানো চালু/বন্ধ">নাম</button>
+  </div>
+
+  <div class="hint" id="hint">মাউস দিয়ে টেনে ঘোরান · স্ক্রল করে জুম · দেশে ক্লিক করলে সেখানে যাবে</div>
+  <div class="tip" id="tip"></div>
+  <div class="credit">মানচিত্রের ডেটা: Natural Earth</div>
+
+  <script src="vendor/d3.min.js"></script>
+  <script src="vendor/topojson-client.min.js"></script>
+  <script src="vendor/topojson-simplify.min.js"></script>
+  <script src="data/world.js"></script>
+  <script src="data/labels.js"></script>
+  <script src="js/globe.js"></script>
+</body>
+</html>
