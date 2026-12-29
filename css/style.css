@@ -34,6 +34,9 @@ canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block;
 .tip small { font-weight: 400; color: #9fb4cf; margin-left: 6px; }
 .credit { position: fixed; right: 10px; bottom: 6px; font-size: 11px; color: #6f86a3; }
 
+@media (max-width: 1280px) {
+  .hint { bottom: 76px; }
+}
 @media (max-width: 700px) {
   .brand small { display: none; }
   .hint { bottom: 70px; font-size: 12px; white-space: normal; text-align: center; width: max-content; max-width: 90vw; }
